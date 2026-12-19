@@ -1,0 +1,924 @@
+/* ===================================================================
+   style.css — SAYTIN DİZAYNI
+   Hissələr: 1) ümumi  2) düymələr və forma  3) header  4) ana səhifə  5) kartlar
+             6) kataloq  7) elan detalı  8) forma  9) footer  10) mobil
+   =================================================================== */
+
+
+/* ---------- 1. ÜMUMİ AYARLAR ---------- */
+
+/* CSS DƏYİŞƏNLƏRİ: rəngləri bir yerdə saxlayırıq, sonra var(--ad) ilə istifadə edirik.
+   Rəngi dəyişmək istəsək, yalnız burada dəyişmək kifayətdir. */
+:root {
+  --esas: #4f46e5;        /* əsas rəng (göy-bənövşəyi) — HEX formatı */
+  --esas-tund: #4338ca;   /* düymənin üzərinə gələndə */
+  --narinci: #f97316;     /* vurğu rəngi (narıncı) */
+  --metn: #0f172a;        /* əsas mətn rəngi */
+  --boz: #64748b;         /* ikinci dərəcəli mətn */
+  --xett: #e2e8f0;        /* haşiyə xətləri */
+  --fon: #f8fafc;         /* səhifənin fonu */
+}
+
+html {
+  font-size: 16px;        /* 1rem = 16px. rem — ölçünü bu (kök) ölçüyə görə hesablayır */
+}
+
+* {                        /* * — universal selektor: bütün elementlərə aiddir */
+  box-sizing: border-box;  /* padding və haşiyə elementin ölçüsünə daxil olsun (hesablamaq asan olur) */
+  margin: 0;               /* brauzerin standart boşluqlarını sıfırlayırıq */
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;  /* şrift ailəsi (axırıncı sans-serif — ehtiyat şrift) */
+  background: var(--fon);
+  color: var(--metn);
+  line-height: 1.5;        /* sətirlər arası məsafə */
+  min-height: 100vh;       /* vh — ekran hündürlüyünün 1%-i. Səhifə ən azı ekran hündürlüyündə olsun */
+  display: flex;           /* footer həmişə aşağıda qalsın deyə */
+  flex-direction: column;
+}
+
+main {
+  flex: 1;                 /* flex: 1 — qalan boş yeri main tutsun, footer aşağı düşsün */
+}
+
+a {
+  color: inherit;          /* linklər ətrafdakı mətn rənginde olsun */
+  text-decoration: none;   /* altından xətti sil */
+}
+
+/* target="_blank" olan linklərin sonuna ::after ilə ↗ işarəsi əlavə edirik.
+   [target="_blank"] — atribut selektorudur: bu atributu olan elementi seçir. */
+a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
+
+button, input, select, textarea {
+  font: inherit;           /* form elementləri də səhifənin şriftini işlətsin */
+}
+
+/* ::selection — istifadəçinin siçanla seçdiyi mətn */
+::selection {
+  background: #c7d2fe;
+  color: var(--metn);
+}
+
+/* ::placeholder — input içindəki boz izahedici yazı */
+::placeholder {
+  color: #94a3b8;
+  font-style: italic;      /* maili yazı */
+}
+
+/* Mətn formatı teqləri */
+abbr {                     /* ixtisar: altından nöqtəli xətt, üzərinə gələndə sual işarəsi */
+  text-decoration: underline dotted;
+  cursor: help;
+}
+mark {                     /* işarələnmiş mətn: sarı fon */
+  background: #fef08a;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+address {
+  font-style: normal;      /* address standart olaraq maili (italic) yazılır, bunu söndürürük */
+}
+hr {                       /* üfüqi ayırıcı: ikiqat haşiyə (double) */
+  border: 0;
+  border-top: 3px double var(--xett);
+  margin: 16px 0;
+}
+figcaption {               /* şəklin altındakı izah yazısı */
+  font-size: 0.8rem;
+  color: var(--boz);
+  margin-top: 8px;
+}
+
+/* Məzmunu ortada saxlayan qutu: maksimum 1200px eni var */
+.konteyner {
+  width: 100%;             /* body flex olduğu üçün en verilməsə qutu məzmuna görə daralır, ona görə 100% */
+  max-width: 1200px;
+  margin: 0 auto;          /* auto — sağdan və soldan bərabər boşluq (ortalayır) */
+  padding: 0 20px;
+}
+
+
+/* ---------- 2. DÜYMƏLƏR VƏ FORMA SAHƏLƏRİ ---------- */
+
+.dugme {
+  display: inline-block;
+  padding: 0.7em 1.3em;    /* em — elementin ÖZ şrift ölçüsünə görə (0.7 × 14px ≈ 10px) */
+  border-radius: 10px;     /* künclərin yuvarlaqlığı */
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.875rem;     /* 0.875rem = 14px */
+  cursor: pointer;         /* üzərinə gələndə əl işarəsi */
+  text-align: center;
+  transition: transform 0.2s, background-color 0.3s;   /* dəyişiklik ani yox, tədricən olsun */
+}
+.dugme:hover { transform: translateY(-2px); }    /* üzərinə gələndə 2px yuxarı qalxır */
+.dugme:active { transform: scale(0.97); }        /* :active — basılan anda bir az kiçilir */
+.dugme-esas { background: var(--esas); color: white; }
+.dugme-esas:hover { background: var(--esas-tund); }   /* :hover — siçan üzərinə gələndə */
+.dugme-narinci { background: var(--narinci); color: white; }
+.dugme-xett { background: white; border-color: #cbd5e1; }
+.dugme-blok { display: block; width: 100%; }          /* bütün eni tutan düymə */
+
+/* Yazı yazılan sahələr (input, select, textarea) */
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  background: white;
+}
+/* :required — məcburi (required) sahələr: solda narıncı xətt */
+.input:required {
+  border-left: 3px solid var(--narinci);
+}
+.input:focus {             /* :focus — sahəyə klik edəndə */
+  outline: 2px solid #c7d2fe;
+  border-color: var(--esas);
+}
+textarea.input {
+  min-height: 130px;
+  resize: vertical;        /* yalnız yuxarı-aşağı böyüdülə bilər */
+}
+/* type="file" sahəsi: kəsik-kəsik (dashed) haşiyə */
+input[type="file"] {
+  border: 2px dashed #94a3b8;
+  background: var(--fon);
+  cursor: pointer;
+}
+/* readonly sahə: boz fon (dəyişmək olmaz) */
+input[readonly] {
+  background: #f1f5f9;
+  color: var(--boz);
+}
+/* Radio və checkbox düymələri */
+input[type="checkbox"], input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+/* input:checked + label — işarələnmiş qutudan SONRA gələn label qalın və rəngli olur.
+   (+ — qonşu selektor: yalnız elə o elementin dərhal ardınca gələni seçir) */
+input:checked + label {
+  font-weight: 600;
+  color: var(--esas);
+}
+/* :disabled — deaktiv sahə: label boz olur */
+input:disabled + label {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.sahe { margin-bottom: 16px; }   /* bir sahə = yazı + input + xəta mətni */
+.sahe label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #334155;
+}
+.sahe.sehv .input { border-color: #dc2626; }   /* səhv olan sahə qırmızı haşiyəli olur */
+.xeta { color: #dc2626; font-size: 12px; }      /* xəta mətni qırmızı */
+/* label ~ .xeta — label-dən SONRA gələn (eyni qutudakı) bütün .xeta elementləri.
+   (~ — sonrakı qonşular selektoru) */
+.sahe label ~ .xeta { display: block; margin-top: 4px; }
+.ipucu {                   /* kiçik izah yazısı */
+  display: block;
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 12px;
+}
+
+.iki-sutun {               /* iki sahəni yan-yana qoyur (min / max qiymət) */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+
+/* ---------- 3. HEADER (yuxarı hissə) ---------- */
+
+.sayt-basi {
+  background: white;
+  border-bottom: 1px solid var(--xett);
+  position: sticky;        /* səhifəni aşağı sürüşdürəndə yuxarıda qalır */
+  top: 0;
+  z-index: 10;             /* digər elementlərin üstündə görünsün */
+}
+.sayt-basi-ic {
+  display: flex;           /* uşaq elementləri yan-yana düzür */
+  align-items: center;     /* şaquli olaraq ortala */
+  justify-content: space-between;
+  height: 70px;
+  gap: 20px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: bold;
+}
+.logo-isare {              /* logodakı "E" kvadratı */
+  background: var(--esas);
+  color: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.menyu {
+  display: flex;
+  gap: 24px;
+  margin-right: auto;      /* qalan boş yeri sağa verir, menyu sola yaxın qalır */
+  margin-left: 20px;
+}
+/* .menyu > a — ">" birbaşa uşaq selektorudur: yalnız .menyu-nun BİRBAŞA içindəki a-lar */
+.menyu > a { white-space: nowrap; font-weight: 500; }   /* nowrap — mətn alt sətrə düşməsin */
+.menyu > a:hover { color: var(--esas); }
+.sag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sevimli-link { white-space: nowrap; font-weight: 500; }
+
+/* #sevimli-say — id selektorudur (# işarəsi). Sayğac görünəndə bir dəfə "titrəyir" (animasiya) */
+#sevimli-say {
+  background: var(--narinci);
+  color: white;
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  display: none;           /* JS göstərəcək (sayı 0-dan çoxdursa) */
+  animation: titre 0.5s ease-in-out;
+}
+.menyu-duymesi {           /* ☰ düyməsi: yalnız mobildə görünür */
+  display: none;
+  font-size: 22px;
+  background: none;
+  border: 1px solid var(--xett);
+  border-radius: 8px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+}
+
+
+/* ---------- 4. ANA SƏHİFƏ ---------- */
+
+.hero {
+  /* Fon xüsusiyyətləri: rəng, şəkil (burada qradiyent), təkrar, mövqe, ölçü */
+  background-color: #eef2ff;
+  /* radial-gradient — dairəvi rəng keçidi (yuxarı sağ küncdən), linear-gradient — yuxarıdan aşağı */
+  background-image:
+    radial-gradient(circle at top right, #c7d2fe, transparent 55%),
+    linear-gradient(#eef2ff, var(--fon));
+  background-repeat: no-repeat;     /* fon təkrarlanmasın */
+  background-position: center;      /* fon ortada dayansın */
+  background-size: cover;           /* fon bütün sahəni doldursun */
+  text-align: center;
+  padding: 3.75rem 0;               /* 3.75rem = 60px */
+}
+.hero h1 {
+  font-size: 2.875rem;              /* 46px */
+  text-shadow: 1px 2px 4px hsla(243, 75%, 59%, 0.25);   /* mətnə kölgə. hsla — rəng tonu, doyma, açıqlıq, şəffaflıq */
+}
+.hero p {
+  color: #475569;
+  font-size: 1.125rem;
+  margin: 14px 0 30px;
+}
+
+.axtaris {                 /* axtarış paneli */
+  display: flex;
+  gap: 8px;
+  max-width: 950px;
+  margin: 0 auto;
+  background: white;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--xett);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);   /* kölgə: üfüqi, şaquli, bulanıqlıq, rəng (rgba — şəffaflıqlı) */
+}
+.axtaris select, .axtaris input {   /* vergül — qrup selektoru: hər ikisinə eyni qayda */
+  border: 0;
+  outline: 0;
+  padding: 0 12px;
+  height: 48px;
+  background: white;
+  font-size: 15px;
+}
+.axtaris input { flex: 1; min-width: 0; }   /* flex:1 — qalan bütün eni tut */
+.axtaris .dugme { padding: 0 30px; height: 48px; }
+
+.populyar {                /* "Populyar:" sətri */
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;         /* yerə sığmasa alt sətrə keçsin */
+  align-items: center;
+  color: var(--boz);
+}
+.chip {
+  background: white;
+  border: 1px solid var(--xett);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--metn);
+}
+button.chip { cursor: pointer; }   /* p.melumat kimi: teq.sinif — yalnız button olan .chip */
+.chip:hover { border-color: var(--esas); color: var(--esas); }
+
+.bolme { padding-top: 48px; }   /* hər bölmənin (kateqoriyalar, VIP...) yuxarı boşluğu */
+.bolme-basi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.bolme-basi h2 { font-size: 1.75rem; }   /* 28px */
+/* ::before — elementin məzmunundan ƏVVƏL dekorativ hissə əlavə edir (HTML-də yazmadan) */
+.bolme-basi h2::before {
+  content: "";                  /* content mütləqdir (boş ola bilər) */
+  display: inline-block;
+  width: 6px;
+  height: 0.9em;
+  margin-right: 10px;
+  border-radius: 3px;
+  background: var(--narinci);   /* başlığın qarşısında narıncı şaquli zolaq */
+}
+.hamisi-link { color: var(--esas); font-weight: 600; }
+.hamisi-link:hover { text-decoration: underline; }
+
+.kateqoriya-tor {          /* kateqoriyalar: 4 bərabər sütun */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* repeat(4, 1fr) — 4 sütun, hər biri boş yerin 1 payı */
+  gap: 20px;
+}
+.kateqoriya {
+  background: white;
+  border: 1px solid var(--xett);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.kateqoriya:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1); }
+.kateqoriya small { color: var(--boz); }
+.ikon {
+  font-size: 28px;
+  background: #eef2ff;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tablar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.tab {
+  background: white;
+  border: 1px solid var(--xett);
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.tab.aktiv { background: var(--metn); color: white; border-color: var(--metn); }   /* seçilmiş tab */
+
+/* "Necə işləyir?" bölməsi */
+.iki-blok {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.addimlar {                /* nömrələnmiş siyahı */
+  padding-left: 1.5rem;    /* nömrələr üçün yer (yuxarıda padding-ni sıfırlamışdıq) */
+}
+.addimlar li { margin-bottom: 14px; }
+/* ::marker — siyahının nömrəsi (və ya nöqtəsi) */
+.addimlar li::marker {
+  color: var(--narinci);
+  font-weight: bold;
+  font-size: 1.2em;
+}
+/* details / summary — açılıb-bağlanan bölmə */
+details {
+  background: white;
+  border: 1px solid var(--xett);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary {    /* [open] — açıq olan details. Atribut selektorudur */
+  color: var(--esas);
+  margin-bottom: 8px;
+}
+details p { color: var(--boz); }
+
+.cta {                     /* "Əşyanı sat" bannerı */
+  margin-top: 56px;
+  background: linear-gradient(120deg, #4f46e5, #7c3aed);
+  color: white;
+  border-radius: 22px;
+  padding: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.cta h2 { font-size: 2rem; }
+.cta p { color: #c7d2fe; margin-top: 8px; }
+
+
+/* ---------- 5. ELAN KARTLARI ---------- */
+
+/* repeat(auto-fill, minmax(240px, 1fr)) — hər kart ən azı 240px enində olur,
+   ekrana neçə kart sığırsa o qədər sütun yaranır */
+.tor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.kart {
+  position: relative;      /* içindəki ürək düyməsini kartın küncünə qoymaq üçün */
+  background: white;
+  border: 1px solid var(--xett);
+  border-radius: 14px;
+  overflow: hidden;        /* şəkil künclərdən kənara çıxmasın */
+  transition: transform 0.3s, box-shadow 0.3s;
+  /* ANİMASİYA (@keyframes aşağıdadır): kart səhifədə yavaşca yuxarı çıxaraq görünür */
+  animation-name: gorun;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: backwards;   /* animasiya başlamazdan əvvəl ilkin (görünməz) halda dursun */
+}
+.kart:hover {
+  transform: translateY(-5px);      /* üzərinə gələndə 5px yuxarı qalxır */
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+.kart-sekil {
+  position: relative;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;         /* kamera emojisinin ölçüsü */
+}
+.vip-nisan {
+  position: absolute;      /* kartın içində dəqiq yerə qoyulur */
+  top: 10px;
+  left: 10px;
+  background: var(--narinci);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 6px;
+  /* VIP nişanı yavaş-yavaş böyüyüb kiçilir: infinite — sonsuz təkrar, alternate — irəli-geri */
+  animation: parilti 1.5s ease-in-out infinite alternate;
+}
+.kart:hover .vip-nisan {
+  animation-play-state: paused;     /* kartın üzərinə gələndə animasiya dayanır */
+}
+.kart-metn { padding: 14px; }
+.qiymet { font-size: 20px; font-weight: bold; }
+.basliq { font-size: 15px; font-weight: 500; margin: 4px 0 10px; }
+.kart-alt {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--boz);
+}
+.urek {                    /* ürək düyməsi: kartın sağ yuxarı küncündə */
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.urek:hover {
+  transform: rotate(-10deg) scale(1.15);   /* rotate — fırlanma, scale — böyütmə */
+}
+
+.bos {                     /* "Elan tapılmadı" qutusu */
+  grid-column: 1 / -1;     /* grid-də bütün sütunları tutur */
+  text-align: center;
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 50px 20px;
+}
+.bos p { color: var(--boz); margin: 8px 0 16px; }
+
+
+/* ---------- 6. KATALOQ SƏHİFƏSİ ---------- */
+
+.sehife { padding-top: 30px; }
+.yol { color: var(--boz); font-size: 14px; margin-bottom: 16px; }   /* "Ana səhifə › Avtomobil" yolu */
+.yol a:hover { color: var(--esas); }
+.bashliq-setri {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.bashliq-setri h1 { font-size: 2rem; }   /* 32px */
+/* h1 + p — h1-dən dərhal sonra gələn p (qonşu selektor) */
+.bashliq-setri h1 + p { color: var(--boz); margin-top: 4px; }
+.siralama { width: auto; }
+
+/* grid-template-areas — səhifə maketini söz-söz çəkirik: sol xana "filtr", sağ xana "netice".
+   Elementlər isə grid-area ilə öz xanasını seçir. */
+.katalog {
+  display: grid;
+  grid-template-columns: 270px 1fr;   /* sol sütun 270px, qalanı sağ sütun */
+  grid-template-areas: "filtr netice";
+  gap: 28px;
+}
+.filtr {
+  grid-area: filtr;        /* bu element "filtr" xanasına düşür */
+  align-self: start;       /* align-self — yalnız bu elementi yuxarıya düzür (hündürlüyə uzanmasın) */
+  background: white;
+  border: 1px solid var(--xett);
+  border-radius: 14px;
+  padding: 22px;
+}
+.netice-bolme { grid-area: netice; }   /* bu element "netice" xanasına düşür */
+.filtr h2 { font-size: 18px; margin-bottom: 18px; }
+.yoxla-setri { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 14px; }
+.sahe .yoxla-setri label { margin-bottom: 0; }   /* forma içindəki checkbox yazısının alt boşluğunu sil */
+
+.sehifeler {               /* səhifələmə düymələri: 1 2 3 */
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+.sehifeler button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--xett);
+  background: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+.sehifeler button.aktiv { background: var(--esas); color: white; border-color: var(--esas); }
+
+
+/* ---------- 7. ELAN DETALI ---------- */
+
+.detal {                   /* solda məzmun, sağda qiymət və satıcı */
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+}
+.qutu {                    /* ağ rəngli ümumi qutu */
+  background: white;
+  border: 1px solid var(--xett);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.qutu h2 { font-size: 1.25rem; margin-bottom: 14px; }
+
+.qaleriya-sekil {
+  position: relative;
+  width: 100%;             /* tam en. (en verilməsə max-height eni də kiçildir) */
+  aspect-ratio: 16 / 10;   /* aspect-ratio — en/hündürlük nisbəti: hündürlük enə görə avtomatik hesablanır */
+  max-height: 400px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+}
+.ox {                      /* şəkli dəyişən ‹ › oxları */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);   /* düyməni şaquli olaraq tam ortaya gətirir */
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+.ox-sol { left: 14px; }
+.ox-sag { right: 14px; }
+.sekil-sayi {              /* "1 / 3" yazısı */
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: hsla(222, 47%, 11%, 0.7);   /* hsla — tünd göy, 70% qaranlıq */
+  color: white;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* XÜSUSİYYƏTLƏR CƏDVƏLİ */
+.cedvel {
+  width: 100%;
+  border-collapse: collapse;   /* qonşu xanaların haşiyələri birləşsin (cüt xətt olmasın) */
+  font-size: 14px;
+}
+.cedvel caption {          /* cədvəlin adı */
+  text-align: left;
+  color: var(--boz);
+  font-size: 13px;
+  padding-bottom: 8px;
+}
+.sutun-ad { width: 40%; }  /* colgroup-dakı birinci sütunun eni */
+.cedvel th, .cedvel td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+.cedvel thead th {         /* yuxarıdakı başlıq sətri */
+  background: var(--esas);
+  color: white;
+}
+/* th[scope="row"] — sətir başlığı olan xanalar (atribut selektoru) */
+.cedvel th[scope="row"] {
+  color: var(--boz);
+  font-weight: 500;
+}
+/* :nth-child(even) — cüt sıra nömrəli sətirlər (2, 4, 6...) bozumtul olur */
+.cedvel tbody tr:nth-child(even) { background: var(--fon); }
+.cedvel tbody tr:hover { background: #eef2ff; }   /* üzərinə gələn sətir rənglənir */
+/* :last-child — sonuncu sətrin alt xətti lazım deyil */
+.cedvel tbody tr:last-child th, .cedvel tbody tr:last-child td { border-bottom: 0; }
+.cedvel tfoot td {
+  background: #f1f5f9;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tesvir {
+  color: #334155;
+  line-height: 1.7;
+  text-align: justify;       /* mətn hər iki kənardan bərabər düzülür */
+  max-width: 70ch;           /* ch — bir simvolun eni. Sətir ən çox 70 simvol olsun (oxumaq rahatdır) */
+  overflow-wrap: break-word; /* çox uzun söz qutudan çıxmasın, bölünsün */
+}
+.tesvir::first-letter {      /* ::first-letter — mətnin ilk hərfi */
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--esas);
+}
+
+.xerite {                  /* iframe (xəritə) */
+  width: 100%;
+  height: 250px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fon);
+  margin-bottom: 8px;
+}
+
+.d-qiymet { font-size: 2.125rem; font-weight: bold; }   /* 34px */
+.d-basliq {
+  font-size: 1.25rem;
+  margin: 6px 0 10px;
+  overflow-wrap: break-word;   /* uzun başlıq qutudan çıxmasın */
+}
+.d-yer { color: var(--boz); font-size: 14px; }
+.setir { display: flex; gap: 10px; margin-top: 16px; }   /* düymələri yan-yana qoyur */
+.setir .dugme-esas { flex-grow: 1; }   /* flex-grow — qalan boş yeri bu düymə tutsun */
+.satici { display: flex; align-items: center; gap: 12px; }
+.satici small { color: var(--boz); }
+.avatar {                  /* satıcının baş hərfi olan dairə */
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: var(--esas);
+  font-weight: bold;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xeberdarliq {
+  background: hsl(48, 100%, 96%);     /* hsl — rəng tonu (48 = sarı), doyma, açıqlıq */
+  border: 1px solid hsl(48, 96%, 76%);
+  color: hsl(26, 83%, 30%);
+  font-size: 13px;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+/* "Elan haqqında" siyahısı (dl): sol — ad (dt), sağ — dəyər (dd) */
+.melumat-siyahi {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  font-size: 14px;
+}
+.melumat-siyahi dt { color: var(--boz); }
+.melumat-siyahi dd { font-weight: 600; text-align: right; }
+
+
+/* ---------- 8. ELAN YERLƏŞDİRMƏ FORMASI ---------- */
+
+.forma-tor {               /* sahələr iki sütunda */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.tam { grid-column: 1 / -1; }   /* bu sahə iki sütunun hamısını tutur */
+
+/* fieldset — sahələr qrupu, legend — qrupun başlığı */
+.qrup {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 14px 12px;
+  margin-bottom: 16px;
+}
+.qrup legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+.radio-qrup {              /* radio düymələri və yazıları yan-yana */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.radio-qrup label { margin-right: 10px; font-size: 14px; }
+
+.onizle {                  /* seçilən şəklin kiçik önizləməsi */
+  object-fit: cover;       /* şəkil əzilmədən qutuya sığır */
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.duymeler-setri { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+
+
+/* ---------- 9. FOOTER (aşağı hissə) ---------- */
+
+.sayt-sonu {
+  background: var(--metn);
+  color: #94a3b8;
+  margin-top: 60px;
+  padding: 44px 0 20px;
+}
+.sayt-sonu-tor {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;   /* birinci sütun 2 qat enlidir */
+  gap: 40px;
+}
+/* :first-child — qrupdakı ilk element (birinci sütun). Mətni çox uzanmasın */
+.sayt-sonu-tor > div:first-child p { max-width: 320px; }
+.sayt-sonu h3 {
+  color: white;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  text-transform: uppercase;   /* BÖYÜK HƏRFLƏ yazır (HTML-də mətn dəyişmir) */
+  letter-spacing: 1px;         /* hərflər arası məsafə */
+}
+.sayt-sonu a { display: block; margin-bottom: 8px; font-size: 14px; }
+.sayt-sonu a:hover { color: white; }
+/* a[href^="mailto:"] — href-i "mailto:" ilə BAŞLAYAN linklər (e-poçt və telefon linkləri) */
+.sayt-sonu a[href^="mailto:"], .sayt-sonu a[href^="tel:"] { color: #c7d2fe; }
+.sayt-sonu-alt {
+  border-top: 1px solid rgb(30, 41, 59);   /* rgb — qırmızı, yaşıl, mavi (0–255) */
+  margin-top: 30px;
+  padding-top: 18px;
+  font-size: 13px;
+}
+
+/* Kiçik bildiriş (toast) — JS-dəki mesajGoster() göstərir */
+.mesaj {
+  position: fixed;         /* ekrana yapışır, sürüşdürəndə yerində qalır */
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;         /* vw — ekran enin 1%-i. Telefonda ekrandan çıxmasın */
+  background: var(--metn);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  opacity: 0;              /* ilkin halda görünmür */
+  transition: opacity 0.3s;
+  pointer-events: none;    /* klikləri bloklamasın */
+  z-index: 50;
+}
+.mesaj.gorunur { opacity: 1; }
+
+
+/* ---------- 10. ANİMASİYALAR (@keyframes) ---------- */
+/* @keyframes animasiyanın mərhələlərini təyin edir. from — başlanğıc, to — son. */
+
+/* kartın görünməsi: şəffaf və 12px aşağıdan başlayıb öz yerinə gəlir */
+@keyframes gorun {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* VIP nişanının "nəfəs alması" */
+@keyframes parilti {
+  from { transform: scale(1); }
+  to   { transform: scale(1.1); }
+}
+
+/* seçilmişlər sayğacının titrəməsi: faizlə ara mərhələlər də yazmaq olar */
+@keyframes titre {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+
+/* ---------- 11. MOBİL VƏ PLANŞET (kiçik ekranlar) ---------- */
+
+/* @media — yalnız ekran göstərilən enə uyğun gələndə işləyir */
+
+@media (max-width: 1250px) {
+  .sevimli-yazi { display: none; }     /* "Seçilmişlər" sözünü gizlət, ürək qalır */
+}
+
+@media (max-width: 1100px) {
+  .menyu {                              /* menyu açılan siyahıya çevrilir */
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 8px 20px 16px;
+    border-bottom: 1px solid var(--xett);
+  }
+  .menyu.acig { display: flex; }        /* ☰ basılanda JS "acig" sinfi əlavə edir */
+  .menyu > a { padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+  .menyu-duymesi { display: block; }
+  .sag { margin-left: auto; }
+}
+
+@media (max-width: 900px) {
+  .kateqoriya-tor { grid-template-columns: repeat(2, 1fr); }
+  .detal, .iki-blok { grid-template-columns: 1fr; }   /* iki sütun əvəzinə bir sütun */
+  /* kataloqda da bir sütun: xanalar alt-alta düzülür (əvvəl filtr, sonra nəticələr) */
+  .katalog {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "filtr"
+      "netice";
+  }
+  .sayt-sonu-tor { grid-template-columns: 1fr 1fr; }
+  .axtaris { flex-direction: column; }
+  .axtaris select, .axtaris input { border: 1px solid var(--xett); border-radius: 10px; }
+  .axtaris input { flex: none; }   /* sütun düzülüşündə flex:1 hündürlüyü kiçildir, ona görə söndürürük */
+  .gizli-mobil { display: none; }
+  .cta { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.875rem; }    /* 30px */
+  /* minmax(0, 1fr) — sütun içindəki uzun mətn sütunu genişləndirməsin, alt sətrə düşsün */
+  .kateqoriya-tor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kateqoriya { padding: 12px; gap: 10px; }
+  .ikon { width: 40px; height: 40px; font-size: 22px; flex-shrink: 0; }
+  .tor { grid-template-columns: repeat(2, 1fr); gap: 12px; }   /* mobildə 2 sütun */
+  .kart-sekil { height: 120px; }
+  .kart-metn { padding: 10px; }
+  .qiymet { font-size: 17px; }
+  .forma-tor { grid-template-columns: 1fr; }
+  .qaleriya-sekil { aspect-ratio: 4 / 3; max-height: 260px; }
+  .sayt-sonu-tor { grid-template-columns: 1fr; }
+  .gizli-kicik { display: none; }       /* "Elan yerləşdir"-dəki "yerləşdir" sözünü gizlət */
+  .cta { padding: 28px; }
+  .cta h2 { font-size: 1.5rem; }
+}

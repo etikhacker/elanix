@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elan yerləşdir — Elanix</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript faylları. defer — brauzer HTML-i tam oxuyandan SONRA, yazıldığı sıra ilə işlədir.
+       SIRA ÖNƏMLİDİR: 1) data.js — məlumatlar  2) main.js — ortaq funksiyalar  3) post.js — bu səhifənin kodu -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/post.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (index.html ilə eynidir) ===== -->
+  <header class="sayt-basi">
+    <div class="konteyner sayt-basi-ic">
+      <a class="logo" href="index.html"><span class="logo-isare">E</span> Elanix</a>
+      <nav class="menyu" id="menyu">
+        <a href="catalog.html?kat=avto">Avtomobil</a>
+        <a href="catalog.html?kat=emlak">Daşınmaz əmlak</a>
+        <a href="catalog.html?kat=elek">Elektronika</a>
+        <a href="catalog.html?kat=xidmet">Xidmətlər</a>
+      </nav>
+      <div class="sag">
+        <a class="sevimli-link" href="catalog.html?favs=1">❤️ <span class="sevimli-yazi">Seçilmişlər</span> <span id="sevimli-say" class="say-nisan">0</span></a>
+        <button class="dugme dugme-xett gizli-mobil" id="daxil-ol" title="Hesaba daxil ol (demo)">Daxil ol</button>
+        <a class="dugme dugme-narinci" href="post.html">+ Elan<span class="gizli-kicik"> yerləşdir</span></a>
+        <button class="menyu-duymesi" id="menyu-duymesi" title="Menyunu aç / bağla">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="konteyner sehife">
+    <div class="yol"><a href="index.html">Ana səhifə</a> › <span>Elan yerləşdir</span></div>
+    <div class="bashliq-setri">
+      <div>
+        <h1>Yeni elan yerləşdir</h1>
+        <p>Məlumatları doldur — elanın dərhal yayımlanacaq.</p>
+      </div>
+    </div>
+
+    <!-- FORMA atributları:
+         novalidate — brauzerin öz yoxlamasını söndürür. Yoxlamanı biz JS ilə edirik (post.js), çünki
+                      xəta yazılarını özümüz göstərmək istəyirik. required, minlength, pattern atributları
+                      isə sahənin qaydalarını göstərir və CSS-də (:required) istifadə olunur.
+         autocomplete="off" — brauzer əvvəlki yazılanları təklif etməsin
+         name — hər sahənin göndərilən adıdır (sahələri id ilə də tapırıq) -->
+    <form id="post-form" novalidate autocomplete="off">
+      <div class="qutu">
+        <h2>Əsas məlumat</h2>
+        <div class="forma-tor">
+
+          <!-- Hər sahə belədir: yazı (label) + daxiletmə (input) + xəta mətni (small) -->
+          <div class="sahe tam" id="sahe-kateqoriya">
+            <label for="p-kateqoriya">Kateqoriya *</label>
+            <select class="input" id="p-kateqoriya" name="kateqoriya" required><option value="">Kateqoriya seç</option></select>
+            <small class="xeta" id="xeta-kateqoriya"></small>
+          </div>
+
+          <div class="sahe tam" id="sahe-basliq">
+            <label for="p-basliq">Başlıq *</label>
+            <!-- autofocus — səhifə açılanda kursor birbaşa bu sahədə olur -->
+            <input class="input" id="p-basliq" name="basliq" minlength="5" maxlength="70" required autofocus
+                   placeholder="Məs. Toyota Camry 2.5, 2019">
+            <small class="xeta" id="xeta-basliq"></small>
+            <!-- &lt; və &gt; — "<" və ">" simvolları (xüsusi simvollar), &nbsp; — bölünməyən boşluq -->
+            <small class="ipucu">Başlıqda &lt; və &gt; işarələrindən istifadə etməyin.</small>
+          </div>
+
+          <div class="sahe" id="sahe-qiymet">
+            <!-- abbr — ixtisar. Siçanı ₼ üzərinə gətirəndə title-dakı mətn görünür -->
+            <label for="p-qiymet">Qiymət, <abbr title="Azərbaycan manatı">₼</abbr> *</label>
+            <input class="input" id="p-qiymet" name="qiymet" type="number" min="1" max="100000000" step="1" required placeholder="0">
+            <small class="xeta" id="xeta-qiymet"></small>
+          </div>
+
+          <!-- fieldset — əlaqəli sahələri qrupa yığır, legend — qrupun başlığıdır.
+               radio — eyni name olan düymələrdən yalnız BİRİ seçilir. checked — ilkin seçim -->
+          <fieldset class="qrup">
+            <legend>Qiymət növü</legend>
+            <div class="radio-qrup">
+              <input type="radio" id="v-satis" name="vahid" value="" checked>
+              <label for="v-satis">Satış qiyməti</label>
+              <input type="radio" id="v-ay" name="vahid" value="/ay">
+              <label for="v-ay">Aylıq (kirayə, maaş)</label>
+              <input type="radio" id="v-saat" name="vahid" value="/saat">
+              <label for="v-saat">Saatlıq (xidmət)</label>
+            </div>
+          </fieldset>
+
+          <div class="sahe" id="sahe-seher">
+            <label for="p-seher">Şəhər *</label>
+            <select class="input" id="p-seher" name="seher" required><option value="">Şəhər seç</option></select>
+            <small class="xeta" id="xeta-seher"></small>
+          </div>
+
+          <div class="sahe">
+            <label for="p-rayon">Rayon / qəsəbə</label>
+            <!-- list="rayonlar" + datalist — yazanda təklif siyahısı çıxır, amma istədiyini də yaza bilər -->
+            <input class="input" id="p-rayon" name="rayon" maxlength="40" list="rayonlar" placeholder="Məs. Nərimanov">
+            <datalist id="rayonlar">
+              <option value="Nərimanov"></option>
+              <option value="Nəsimi"></option>
+              <option value="Yasamal"></option>
+              <option value="Binəqədi"></option>
+              <option value="Xətai"></option>
+              <option value="Sabunçu"></option>
+              <option value="Nizami"></option>
+              <option value="Səbail"></option>
+            </datalist>
+          </div>
+
+          <div class="sahe tam">
+            <label for="p-veziyyet">Vəziyyət</label>
+            <select class="input" id="p-veziyyet" name="veziyyet">
+              <option value="">Aid deyil</option>
+              <option value="Yeni">Yeni</option>
+              <option value="İşlənmiş">İşlənmiş</option>
+            </select>
+          </div>
+
+          <div class="sahe tam" id="sahe-tesvir">
+            <label for="p-tesvir">Təsvir *</label>
+            <!-- spellcheck="true" — brauzer yazı səhvlərini qırmızı xətlə göstərir -->
+            <textarea class="input" id="p-tesvir" name="tesvir" minlength="20" maxlength="2000" required spellcheck="true"
+                      placeholder="Əşyanın vəziyyəti, xüsusiyyətləri, nə üçün satırsınız..."></textarea>
+            <small class="xeta" id="xeta-tesvir"></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="qutu">
+        <h2>Şəkil</h2>
+        <div class="sahe" id="sahe-sekil">
+          <!-- type="file" — kompüterdən fayl seçmək üçündür. accept — yalnız şəkil faylları. Seçiləndə sekilSecildi() işləyir -->
+          <input class="input" id="p-sekil" name="sekil" type="file" accept="image/*">
+          <small class="xeta" id="xeta-sekil"></small>
+          <small class="ipucu">Maksimum 1&nbsp;MB. İstəyə bağlıdır — şəkil seçməsən rəngli yer tutucu olacaq.</small><br>
+          <!-- hidden — element əvvəlcə gizlidir, JS şəkil seçiləndə göstərir. width/height — şəklin ölçüsü -->
+          <img class="onizle" id="onizle" alt="Şəklin önizləməsi" width="140" height="140" hidden>
+        </div>
+      </div>
+
+      <div class="qutu">
+        <h2>Elan parametrləri</h2>
+        <div class="forma-tor">
+          <fieldset class="qrup">
+            <legend>Elan növü</legend>
+            <div class="radio-qrup">
+              <input type="radio" id="n-adi" name="nov" value="adi" checked>
+              <label for="n-adi">Adi (pulsuz)</label>
+              <!-- disabled — bu seçim hələlik deaktivdir (seçmək olmur) -->
+              <input type="radio" id="n-vip" name="nov" value="vip" disabled>
+              <label for="n-vip">VIP (tezliklə)</label>
+            </div>
+          </fieldset>
+          <div class="sahe">
+            <label for="p-muddet">Elan müddəti</label>
+            <!-- readonly — sahəni oxumaq olar, amma dəyişmək olmaz -->
+            <input class="input" id="p-muddet" name="muddet" value="30 gün" readonly>
+          </div>
+        </div>
+      </div>
+
+      <div class="qutu">
+        <h2>Əlaqə məlumatları</h2>
+        <div class="forma-tor">
+          <div class="sahe" id="sahe-ad">
+            <label for="p-ad">Adın *</label>
+            <input class="input" id="p-ad" name="ad" maxlength="40" required placeholder="Ad Soyad">
+            <small class="xeta" id="xeta-ad"></small>
+          </div>
+          <div class="sahe" id="sahe-telefon">
+            <label for="p-telefon">Telefon *</label>
+            <!-- type="tel" — telefon sahəsi. pattern — icazə verilən simvollar (qayda), title — xəta olanda izah -->
+            <input class="input" id="p-telefon" name="telefon" type="tel" required
+                   pattern="[0-9+ \-]{10,17}" title="Rəqəmlər, +, boşluq və tire (məs. +994 50 123 45 67)"
+                   placeholder="+994 50 123 45 67">
+            <small class="xeta" id="xeta-telefon"></small>
+          </div>
+          <div class="sahe tam" id="sahe-email">
+            <label for="p-email">E-poçt (istəyə bağlı)</label>
+            <!-- type="email" — e-poçt sahəsi (mobil klaviaturada @ düyməsi görünür) -->
+            <input class="input" id="p-email" name="email" type="email" placeholder="ad@numune.az">
+            <small class="xeta" id="xeta-email"></small>
+          </div>
+          <div class="sahe tam" id="sahe-qayda">
+            <div class="yoxla-setri">
+              <input type="checkbox" id="p-qayda" name="qayda" required>
+              <label for="p-qayda">İstifadə qaydaları ilə razıyam *</label>
+            </div>
+            <small class="xeta" id="xeta-qayda"></small>
+          </div>
+        </div>
+
+        <!-- hr — mövzuları bir-birindən ayıran üfüqi xətt -->
+        <hr>
+        <div class="duymeler-setri">
+          <a class="dugme dugme-xett" href="index.html">Ləğv et</a>
+          <!-- type="reset" — bütün sahələri ilkin vəziyyətə qaytarır -->
+          <button class="dugme dugme-xett" type="reset">Təmizlə</button>
+          <button class="dugme dugme-narinci" type="submit">Elanı yerləşdir</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="sayt-sonu">
+    <div class="konteyner">
+      <div class="sayt-sonu-tor">
+        <div>
+          <h3>Elanix</h3>
+          <p>Azərbaycanın sürətlə böyüyən elan platforması. Al, sat, kirayələ — sadə və təhlükəsiz.</p>
+        </div>
+        <div>
+          <h3>Kateqoriyalar</h3>
+          <a href="catalog.html?kat=avto">Avtomobil</a>
+          <a href="catalog.html?kat=emlak">Daşınmaz əmlak</a>
+          <a href="catalog.html?kat=elek">Elektronika</a>
+          <a href="catalog.html">Bütün elanlar</a>
+        </div>
+        <div>
+          <h3>Şirkət</h3>
+          <a href="#">Haqqımızda</a>
+          <!-- address — əlaqə məlumatı üçün semantik teq. mailto: poçt proqramını, tel: zəng proqramını açır -->
+          <address>
+            <a href="mailto:info@elanix.az" title="E-poçt göndər">info@elanix.az</a>
+            <a href="tel:+994501234567" title="Zəng et">+994 50 123 45 67</a>
+          </address>
+        </div>
+        <div>
+          <h3>Dəstək</h3>
+          <a href="#">Yardım mərkəzi</a>
+          <a href="#">İstifadə şərtləri</a>
+        </div>
+      </div>
+      <!-- &copy; — © simvolu (xüsusi simvol). İli main.js özü yazır (new Date().getFullYear()) -->
+      <div class="sayt-sonu-alt">&copy; <span id="il">2026</span> Elanix. Bütün hüquqlar qorunur.</div>
+    </div>
+  </footer>
+</body>
+</html>

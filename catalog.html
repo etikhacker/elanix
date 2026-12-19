@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elanlar — Elanix</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript faylları. defer — brauzer HTML-i tam oxuyandan SONRA, yazıldığı sıra ilə işlədir.
+       SIRA ÖNƏMLİDİR: 1) data.js — məlumatlar  2) main.js — ortaq funksiyalar  3) catalog.js — bu səhifənin kodu -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (index.html ilə eynidir) ===== -->
+  <header class="sayt-basi">
+    <div class="konteyner sayt-basi-ic">
+      <a class="logo" href="index.html"><span class="logo-isare">E</span> Elanix</a>
+      <nav class="menyu" id="menyu">
+        <a href="catalog.html?kat=avto">Avtomobil</a>
+        <a href="catalog.html?kat=emlak">Daşınmaz əmlak</a>
+        <a href="catalog.html?kat=elek">Elektronika</a>
+        <a href="catalog.html?kat=xidmet">Xidmətlər</a>
+      </nav>
+      <div class="sag">
+        <a class="sevimli-link" href="catalog.html?favs=1">❤️ <span class="sevimli-yazi">Seçilmişlər</span> <span id="sevimli-say" class="say-nisan">0</span></a>
+        <button class="dugme dugme-xett gizli-mobil" id="daxil-ol" title="Hesaba daxil ol (demo)">Daxil ol</button>
+        <a class="dugme dugme-narinci" href="post.html">+ Elan<span class="gizli-kicik"> yerləşdir</span></a>
+        <button class="menyu-duymesi" id="menyu-duymesi" title="Menyunu aç / bağla">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="konteyner sehife">
+    <!-- Səhifənin yolu -->
+    <div class="yol"><a href="index.html">Ana səhifə</a> › <span id="yol-yazi">Bütün elanlar</span></div>
+
+    <!-- Başlıq və sıralama -->
+    <div class="bashliq-setri">
+      <div>
+        <h1 id="sehife-basligi">Bütün elanlar</h1>
+        <p id="say-yazisi"></p>
+      </div>
+      <!-- Sıralama seçimi dəyişəndə (change hadisəsi) catalog.js goster() funksiyasını yenidən işlədir -->
+      <select class="input siralama" id="siralama">
+        <option value="yeni">Ən yenilər</option>
+        <option value="ucuz">Əvvəlcə ucuz</option>
+        <option value="bahali">Əvvəlcə bahalı</option>
+      </select>
+    </div>
+
+    <div class="katalog">
+      <!-- ===== SOL TƏRƏF: FİLTR FORMASI ===== -->
+      <aside class="filtr">
+        <h2>Filtrlər</h2>
+        <form id="filtr-form">
+          <div class="sahe">
+            <label for="f-q">Açar söz</label>
+            <input class="input" id="f-q" type="search" placeholder="Məs. Camry, mənzil...">
+          </div>
+          <div class="sahe">
+            <label for="f-kateqoriya">Kateqoriya</label>
+            <select class="input" id="f-kateqoriya"><option value="">Hamısı</option></select>
+          </div>
+          <div class="sahe">
+            <label for="f-seher">Şəhər</label>
+            <select class="input" id="f-seher"><option value="">Hamısı</option></select>
+          </div>
+          <div class="sahe">
+            <label>Qiymət, ₼</label>
+            <div class="iki-sutun">
+              <input class="input" id="f-min" type="number" min="0" placeholder="Min">
+              <input class="input" id="f-max" type="number" min="0" placeholder="Max">
+            </div>
+          </div>
+          <div class="sahe">
+            <label for="f-veziyyet">Vəziyyət</label>
+            <select class="input" id="f-veziyyet">
+              <option value="">Hamısı</option>
+              <option value="Yeni">Yeni</option>
+              <option value="İşlənmiş">İşlənmiş</option>
+            </select>
+          </div>
+          <div class="yoxla-setri">
+            <input type="checkbox" id="f-vip">
+            <label for="f-vip">Yalnız <abbr title="Very Important Person — seçilmiş, önə çıxarılmış elan">VIP</abbr> elanlar</label>
+          </div>
+          <button class="dugme dugme-esas dugme-blok" type="submit">Nəticələri göstər</button>
+          <button class="dugme dugme-xett dugme-blok" type="button" id="temizle" style="margin-top: 10px;">Təmizlə</button>
+        </form>
+      </aside>
+
+      <!-- ===== SAĞ TƏRƏF: NƏTİCƏLƏR ===== -->
+      <section class="netice-bolme">
+        <div class="tor" id="netice"></div>       <!-- elan kartlarını JS bura yazır -->
+        <div class="sehifeler" id="sehifeler"></div>   <!-- səhifə nömrələrini JS bura yazır -->
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="sayt-sonu">
+    <div class="konteyner">
+      <div class="sayt-sonu-tor">
+        <div>
+          <h3>Elanix</h3>
+          <p>Azərbaycanın sürətlə böyüyən elan platforması. Al, sat, kirayələ — sadə və təhlükəsiz.</p>
+        </div>
+        <div>
+          <h3>Kateqoriyalar</h3>
+          <a href="catalog.html?kat=avto">Avtomobil</a>
+          <a href="catalog.html?kat=emlak">Daşınmaz əmlak</a>
+          <a href="catalog.html?kat=elek">Elektronika</a>
+          <a href="catalog.html">Bütün elanlar</a>
+        </div>
+        <div>
+          <h3>Şirkət</h3>
+          <a href="#">Haqqımızda</a>
+          <!-- address — əlaqə məlumatı üçün semantik teq. mailto: poçt proqramını, tel: zəng proqramını açır -->
+          <address>
+            <a href="mailto:info@elanix.az" title="E-poçt göndər">info@elanix.az</a>
+            <a href="tel:+994501234567" title="Zəng et">+994 50 123 45 67</a>
+          </address>
+        </div>
+        <div>
+          <h3>Dəstək</h3>
+          <a href="#">Yardım mərkəzi</a>
+          <a href="#">İstifadə şərtləri</a>
+        </div>
+      </div>
+      <!-- &copy; — © simvolu (xüsusi simvol). İli main.js özü yazır (new Date().getFullYear()) -->
+      <div class="sayt-sonu-alt">&copy; <span id="il">2026</span> Elanix. Bütün hüquqlar qorunur.</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elan — Elanix</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript faylları. defer — brauzer HTML-i tam oxuyandan SONRA, yazıldığı sıra ilə işlədir.
+       SIRA ÖNƏMLİDİR: 1) data.js — məlumatlar  2) main.js — ortaq funksiyalar  3) listing.js — bu səhifənin kodu -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/listing.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (index.html ilə eynidir) ===== -->
+  <header class="sayt-basi">
+    <div class="konteyner sayt-basi-ic">
+      <a class="logo" href="index.html"><span class="logo-isare">E</span> Elanix</a>
+      <nav class="menyu" id="menyu">
+        <a href="catalog.html?kat=avto">Avtomobil</a>
+        <a href="catalog.html?kat=emlak">Daşınmaz əmlak</a>
+        <a href="catalog.html?kat=elek">Elektronika</a>
+        <a href="catalog.html?kat=xidmet">Xidmətlər</a>
+      </nav>
+      <div class="sag">
+        <a class="sevimli-link" href="catalog.html?favs=1">❤️ <span class="sevimli-yazi">Seçilmişlər</span> <span id="sevimli-say" class="say-nisan">0</span></a>
+        <button class="dugme dugme-xett gizli-mobil" id="daxil-ol" title="Hesaba daxil ol (demo)">Daxil ol</button>
+        <a class="dugme dugme-narinci" href="post.html">+ Elan<span class="gizli-kicik"> yerləşdir</span></a>
+        <button class="menyu-duymesi" id="menyu-duymesi" title="Menyunu aç / bağla">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bu səhifə şablondur: elanın məlumatları əvvəlcə boşdur, listing.js onları id-lərə görə yerinə yazır -->
+  <main class="konteyner sehife" id="elan-sehifesi">
+
+    <div class="yol">
+      <a href="index.html">Ana səhifə</a> ›
+      <a id="d-kat-link" href="catalog.html">Kateqoriya</a> ›
+      <span id="d-yol-basliq"></span>
+    </div>
+
+    <div class="detal">
+
+      <!-- SOL TƏRƏF: şəkil, xüsusiyyətlər cədvəli, təsvir, xəritə -->
+      <div>
+        <div class="qutu">
+          <!-- figure — şəkil və onun izahı (figcaption) üçün semantik teq -->
+          <figure>
+            <div class="qaleriya-sekil" id="d-sekil">
+              <span id="d-emoji">📷</span>
+              <button class="ox ox-sol" id="d-sol" title="Əvvəlki şəkil">‹</button>
+              <button class="ox ox-sag" id="d-sag" title="Növbəti şəkil">›</button>
+              <span class="sekil-sayi" id="d-sekil-say"></span>
+            </div>
+            <figcaption id="d-sekil-yazi"></figcaption>
+          </figure>
+        </div>
+
+        <div class="qutu">
+          <h2>Xüsusiyyətlər</h2>
+          <!-- CƏDVƏL:
+               caption — cədvəlin adı, colgroup/col — sütunların qrupu (eni CSS-də verilir),
+               thead — başlıq sətri, tbody — əsas məlumatlar (JS doldurur), tfoot — yekun sətri,
+               th — başlıq xanası (scope="col" — sütun başlığı), td — məlumat xanası,
+               colspan="2" — bu xana 2 sütunu birləşdirib tutur -->
+          <table class="cedvel">
+            <caption>Elanın əsas xüsusiyyətləri</caption>
+            <colgroup>
+              <col class="sutun-ad">
+              <col>
+            </colgroup>
+            <thead>
+              <tr><th scope="col">Xüsusiyyət</th><th scope="col">Dəyər</th></tr>
+            </thead>
+            <tbody id="d-xususiyyetler"></tbody>
+            <tfoot>
+              <tr><td colspan="2" id="d-say"></td></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="qutu">
+          <h2>Təsvir</h2>
+          <p class="tesvir" id="d-tesvir"></p>
+        </div>
+
+        <div class="qutu">
+          <h2>Yerləşmə</h2>
+          <!-- iframe — səhifənin içində başqa səhifə (burada xəritə) göstərir.
+               title — məzmunun təsviri, loading="lazy" — yalnız ekrana yaxınlaşanda yüklənir,
+               sandbox — iframe-in icazələrini məhdudlaşdırır (təhlükəsizlik), allowfullscreen — tam ekran icazəsi.
+               src-ni listing.js şəhərə görə yazır -->
+          <iframe class="xerite" id="d-xerite" title="Elanın xəritədə yeri" loading="lazy"
+                  sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe>
+          <!-- target="_blank" — link yeni vərəqdə açılır. rel="noopener" — yeni vərəqin bu səhifəyə təsirini kəsir (təhlükəsizlik) -->
+          <a id="d-xerite-link" href="https://www.google.com/maps" target="_blank" rel="noopener">Xəritədə aç</a>
+        </div>
+      </div>
+
+      <!-- SAĞ TƏRƏF: qiymət, düymələr, satıcı -->
+      <aside>
+        <div class="qutu">
+          <div class="d-qiymet" id="d-qiymet"></div>
+          <h1 class="d-basliq" id="d-basliq"></h1>
+          <p class="d-yer" id="d-yer"></p>
+          <div class="setir">
+            <button class="dugme dugme-esas" id="d-telefon" title="Satıcının nömrəsini göstər">📞 Nömrəni göstər</button>
+            <button class="dugme dugme-xett" id="d-urek" title="Seçilmişlərə əlavə et / çıxar">🤍</button>
+          </div>
+          <button class="dugme dugme-xett dugme-blok" id="d-mesaj" style="margin-top: 10px;">💬 Mesaj yaz</button>
+        </div>
+
+        <div class="qutu satici">
+          <div class="avatar" id="d-avatar"></div>
+          <!-- address — əlaqə / müəllif məlumatı üçün semantik teq -->
+          <address>
+            <b id="d-satici"></b><br>
+            <small>Elanix istifadəçisi</small>
+          </address>
+        </div>
+
+        <div class="qutu">
+          <h2>Elan haqqında</h2>
+          <!-- dl — təsvir siyahısı: dt — termin (ad), dd — təsvir (dəyər).
+               time — tarix və vaxt üçün teq (datetime atributunu JS yazır) -->
+          <dl class="melumat-siyahi">
+            <dt>Elan nömrəsi</dt><dd id="d-nomre"></dd>
+            <dt>Yerləşdirilib</dt><dd><time id="d-tarix"></time></dd>
+            <dt>Kateqoriya</dt><dd id="d-kat-ad"></dd>
+          </dl>
+        </div>
+
+        <!-- strong — vacib mətn, em — vurğu, mark — işarələnmiş (sarı fonlu) mətn -->
+        <div class="xeberdarliq">
+          <strong>🛡️ Təhlükəsiz alış-veriş</strong><br>
+          Görüşməzdən əvvəl <mark>avans göndərməyin</mark>. Əşyanı yoxlayın və ödənişi <em>yalnız görüşdə</em> edin.
+        </div>
+      </aside>
+    </div>
+
+    <!-- OXŞAR ELANLAR -->
+    <section class="bolme">
+      <div class="bolme-basi">
+        <h2>Oxşar elanlar</h2>
+        <button class="dugme dugme-xett" id="tesadufi-duyme" title="Təsadüfi bir elana keç">🎲 Təsadüfi elan</button>
+      </div>
+      <div class="tor" id="oxsar-tor"></div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="sayt-sonu">
+    <div class="konteyner">
+      <div class="sayt-sonu-tor">
+        <div>
+          <h3>Elanix</h3>
+          <p>Azərbaycanın sürətlə böyüyən elan platforması. Al, sat, kirayələ — sadə və təhlükəsiz.</p>
+        </div>
+        <div>
+          <h3>Kateqoriyalar</h3>
+          <a href="catalog.html?kat=avto">Avtomobil</a>
+          <a href="catalog.html?kat=emlak">Daşınmaz əmlak</a>
+          <a href="catalog.html?kat=elek">Elektronika</a>
+          <a href="catalog.html">Bütün elanlar</a>
+        </div>
+        <div>
+          <h3>Şirkət</h3>
+          <a href="#">Haqqımızda</a>
+          <!-- address — əlaqə məlumatı üçün semantik teq. mailto: poçt proqramını, tel: zəng proqramını açır -->
+          <address>
+            <a href="mailto:info@elanix.az" title="E-poçt göndər">info@elanix.az</a>
+            <a href="tel:+994501234567" title="Zəng et">+994 50 123 45 67</a>
+          </address>
+        </div>
+        <div>
+          <h3>Dəstək</h3>
+          <a href="#">Yardım mərkəzi</a>
+          <a href="#">İstifadə şərtləri</a>
+        </div>
+      </div>
+      <!-- &copy; — © simvolu (xüsusi simvol). İli main.js özü yazır (new Date().getFullYear()) -->
+      <div class="sayt-sonu-alt">&copy; <span id="il">2026</span> Elanix. Bütün hüquqlar qorunur.</div>
+    </div>
+  </footer>
+</body>
+</html>
